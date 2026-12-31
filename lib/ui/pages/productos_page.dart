@@ -284,8 +284,8 @@ child: const Text('Confirmar'),
 }
 @override
 Widget build(BuildContext context) {
-final auth = context.watch();
-final inv = context.watch();
+final auth = context.watch<AuthProvider>();
+final inv = context.watch<InventarioProvider>();
 
 return MainScaffoldTemplate(
 title: 'Inventario (${auth.usuario?.rol ?? ''})',
@@ -306,7 +306,7 @@ if (context.mounted) context.go('/login');
 ],
 floatingActionButton: auth.isAdmin
 ? FloatingActionButton.extended(
-onPressed: () => mostrarDialogoProducto(),
+onPressed: () => _mostrarDialogoProducto(),
 icon: const Icon(Icons.add_rounded),
 label: const Text('Producto'),
 )
@@ -338,7 +338,7 @@ color: const Color(0xFFD97706),
 ),
 const SizedBox(height: 12),
 SearchBarMolecule(
-controller: searchController,
+controller: _searchController,
 hint: 'Buscar por nombre o SKU',
 onChanged: inv.setBusqueda,
 ),
@@ -356,7 +356,7 @@ const SizedBox(width: 8),
 ChoiceChip(
 label: const Text('Todas'),
 selected: inv.categoriaFiltroId == null,
-onSelected: () => inv.setCategoriaFiltro(null),
+onSelected: (_) => inv.setCategoriaFiltro(null),
 ),
 ...inv.categorias.map(
 (c) => Padding(
@@ -364,7 +364,7 @@ padding: const EdgeInsets.only(left: 8),
 child: ChoiceChip(
 label: Text(c.nombre),
 selected: inv.categoriaFiltroId == c.id,
-onSelected: () => inv.setCategoriaFiltro(c.id),
+onSelected: (_) => inv.setCategoriaFiltro(c.id),
 ),
 ),
 ),

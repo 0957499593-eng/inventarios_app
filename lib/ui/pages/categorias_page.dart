@@ -8,22 +8,22 @@ import '../ui.dart';
 class CategoriasPage extends StatefulWidget {
 const CategoriasPage({super.key});
 @override
-State createState() => _CategoriasPageState();
+State<CategoriasPage> createState() => _CategoriasPageState();
 }
-class CategoriasPageState extends State {
+class _CategoriasPageState extends State<CategoriasPage> {
 @override
 void initState() {
 super.initState();
 WidgetsBinding.instance.addPostFrameCallback(() {
-context.read().cargarCategorias();
+context.read<InventarioProvider>().cargarCategorias();
 });
 }
-Future _mostrarDialogoCategoria({Categoria? categoria}) async {
-final inv = context.read();
-final formKey = GlobalKey();
+Future<void> _mostrarDialogoCategoria({Categoria? categoria}) async {
+final inv = context.read<InventarioProvider>();
+final formKey = GlobalKey<FormState>();
 final nombreCtrl = TextEditingController(text: categoria?.nombre ?? '');
 final descCtrl = TextEditingController(text: categoria?.descripcion ?? '');
-await showDialog(
+await showDialog<void>(
 context: context,
 builder: (ctx) => AlertDialog(
 title: Text(categoria == null ? 'Nueva Categoría' : 'Editar Categoría'),
@@ -86,8 +86,8 @@ child: const Text('Guardar'),
 }
 @override
 Widget build(BuildContext context) {
-final auth = context.watch();
-final inv = context.watch();
+final auth = context.watch<AuthProvider>();
+final inv = context.watch<InventarioProvider>();
 return MainScaffoldTemplate(
 title: 'Categorías',
 currentIndex: 1,

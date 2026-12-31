@@ -6,32 +6,32 @@ import '../ui.dart';
 class MovimientosPage extends StatefulWidget {
 const MovimientosPage({super.key});
 @override
-State createState() => _MovimientosPageState();
+State<MovimientosPage> createState() => _MovimientosPageState();
 }
-class MovimientosPageState extends State {
+class _MovimientosPageState extends State<MovimientosPage> {
 @override
 void initState() {
 super.initState();
 WidgetsBinding.instance.addPostFrameCallback(() {
-final inv = context.read();
+final inv = context.read<InventarioProvider>();
 if (inv.productos.isEmpty) inv.cargarProductos();
 inv.cargarMovimientos();
 });
 }
-Future _mostrarDialogoNuevoMovimiento() async {
-final inv = context.read();
+Future<void> _mostrarDialogoNuevoMovimiento() async {
+final inv = context.read<InventarioProvider>();
 if (inv.productos.isEmpty) {
 ScaffoldMessenger.of(context).showSnackBar(
 const SnackBar(content: Text('No hay productos registrados todavía')),
 );
 return;
 }
-final formKey = GlobalKey();
+final formKey = GlobalKey<FormState>();
 int productoId = inv.productos.first.id;
 String tipo = 'ENTRADA';
 final cantidadCtrl = TextEditingController(text: '1');
 final motivoCtrl = TextEditingController();
-await showDialog(
+await showDialog<void>(
 context: context,
 builder: (ctx) => StatefulBuilder(
 builder: (ctx, setDialogState) => AlertDialog(
@@ -42,7 +42,7 @@ key: formKey,
 child: Column(
 mainAxisSize: MainAxisSize.min,
 children: [
-DropdownButtonFormField(
+DropdownButtonFormField<int>(
 initialValue: productoId,
 isExpanded: true,
 decoration: const InputDecoration(labelText: 'Producto'),
@@ -61,7 +61,7 @@ setDialogState(() => productoId = val);
 },
 ),
 const SizedBox(height: 12),
-SegmentedButton(
+SegmentedButton<String>(
 segments: const [
 ButtonSegment(
 value: 'ENTRADA',
@@ -131,7 +131,7 @@ child: const Text('Guardar'),
 }
 @override
 Widget build(BuildContext context) {
-final inv = context.watch();
+final inv = context.watch<InventarioProvider>();
 return MainScaffoldTemplate(
 title: 'Movimientos de Stock',
 currentIndex: 2,

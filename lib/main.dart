@@ -16,9 +16,9 @@ runApp(const InventariosApp());
 class InventariosApp extends StatefulWidget {
 const InventariosApp({super.key});
 @override
-State createState() => _InventariosAppState();
+State<InventariosApp> createState() => _InventariosAppState();
 }
-class _InventariosAppState extends State {
+class _InventariosAppState extends State<InventariosApp> {
 late final ApiClient _apiClient;
 late final AuthProvider _authProvider;
 late final InventarioProvider _inventarioProvider;
