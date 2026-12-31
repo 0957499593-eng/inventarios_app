@@ -14,7 +14,7 @@ class _CategoriasPageState extends State<CategoriasPage> {
 @override
 void initState() {
 super.initState();
-WidgetsBinding.instance.addPostFrameCallback(() {
+WidgetsBinding.instance.addPostFrameCallback((_) {
 context.read<InventarioProvider>().cargarCategorias();
 });
 }

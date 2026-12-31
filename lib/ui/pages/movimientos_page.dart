@@ -12,7 +12,7 @@ class _MovimientosPageState extends State<MovimientosPage> {
 @override
 void initState() {
 super.initState();
-WidgetsBinding.instance.addPostFrameCallback(() {
+WidgetsBinding.instance.addPostFrameCallback((_) {
 final inv = context.read<InventarioProvider>();
 if (inv.productos.isEmpty) inv.cargarProductos();
 inv.cargarMovimientos();
