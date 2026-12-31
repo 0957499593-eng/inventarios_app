@@ -274,6 +274,22 @@ class _ProductosPageState extends State<ProductosPage> {
             FilledButton(
               onPressed: () async {
 if (!formKey.currentState!.validate()) return;
+final cant = int.parse(cantidadCtrl.text.trim());
+                final esEnt = tipo == 'ENTRADA';
+                final okMov = await showDialog<bool>(
+                  context: ctx,
+                  builder: (cCtx) => AlertDialog(
+                    title: Text(esEnt ? '¿Registrar la entrada?' : '¿Registrar la salida?'),
+                    content: Text(esEnt
+                        ? 'Se sumarán $cant uds a "${producto.nombre}". Los movimientos no se pueden editar ni eliminar.'
+                        : 'Se descontarán $cant uds de "${producto.nombre}". Los movimientos no se pueden editar ni eliminar.'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(cCtx, false), child: const Text('Cancelar')),
+                      FilledButton(onPressed: () => Navigator.pop(cCtx, true), child: const Text('Registrar')),
+                    ],
+                  ),
+                );
+                if (okMov != true) return;
 final err = await inv.registrarMovimiento(
 productoId: producto.id,
 tipo: tipo,

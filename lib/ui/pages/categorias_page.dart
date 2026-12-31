@@ -54,6 +54,20 @@ child: const Text('Cancelar'),
 FilledButton(
 onPressed: () async {
 if (!formKey.currentState!.validate()) return;
+final okCat = await showDialog<bool>(
+                context: ctx,
+                builder: (cCtx) => AlertDialog(
+                  title: const Text('¿Guardar categoría?'),
+                  content: Text(categoria == null
+                      ? 'Se creará la categoría "${nombreCtrl.text.trim()}".'
+                      : 'Se actualizará la categoría "${nombreCtrl.text.trim()}".'),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(cCtx, false), child: const Text('Cancelar')),
+                    FilledButton(onPressed: () => Navigator.pop(cCtx, true), child: const Text('Guardar')),
+                  ],
+                ),
+              );
+              if (okCat != true) return;
 final err = categoria == null
 ? await inv.crearCategoria(
 nombreCtrl.text.trim(),

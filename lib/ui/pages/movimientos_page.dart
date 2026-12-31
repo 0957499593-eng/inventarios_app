@@ -107,6 +107,23 @@ child: const Text('Cancelar'),
 FilledButton(
 onPressed: () async {
 if (!formKey.currentState!.validate()) return;
+final prod = inv.productos.firstWhere((p) => p.id == productoId);
+                final cant = int.parse(cantidadCtrl.text.trim());
+                final esEnt = tipo == 'ENTRADA';
+                final ok = await showDialog<bool>(
+                  context: ctx,
+                  builder: (cCtx) => AlertDialog(
+                    title: Text(esEnt ? '¿Registrar la entrada?' : '¿Registrar la salida?'),
+                    content: Text(esEnt
+                        ? 'Se sumarán $cant uds a "${prod.nombre}". Los movimientos no se pueden editar ni eliminar.'
+                        : 'Se descontarán $cant uds de "${prod.nombre}". Los movimientos no se pueden editar ni eliminar.'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(cCtx, false), child: const Text('Cancelar')),
+                      FilledButton(onPressed: () => Navigator.pop(cCtx, true), child: const Text('Registrar')),
+                    ],
+                  ),
+                );
+                if (ok != true) return;
 final err = await inv.registrarMovimiento(
 productoId: productoId,
 tipo: tipo,
