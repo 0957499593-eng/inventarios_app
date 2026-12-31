@@ -92,6 +92,7 @@ return MainScaffoldTemplate(
 title: 'Categorías',
 currentIndex: 1,
 onDestinationSelected: (i) {
+        if (i == 3) { context.go('/perfil'); return; }
 if (i == 0) context.go('/productos');
 if (i == 2) context.go('/movimientos');
         if (i == 3) context.go('/perfil');
@@ -130,7 +131,23 @@ descripcion: c.descripcion,
 canEdit: auth.isAdmin,
 onEdit: () => _mostrarDialogoCategoria(categoria: c),
 onDelete: () async {
-final err = await inv.eliminarCategoria(c.id);
+final ok = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: const Text('¿Eliminar categoría?'),
+                        content: Text('Se eliminará la categoría "${c.nombre}". Esta acción no se puede deshacer.'),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancelar')),
+                          FilledButton(
+                            style: FilledButton.styleFrom(backgroundColor: Theme.of(ctx).colorScheme.error, foregroundColor: Theme.of(ctx).colorScheme.onError),
+                            onPressed: () => Navigator.pop(ctx, true),
+                            child: const Text('Eliminar'),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (ok != true) return;
+                    final err = await inv.eliminarCategoria(c.id);
 if (context.mounted) {
 ScaffoldMessenger.of(context).showSnackBar(
 SnackBar(content: Text(err ?? 'Categoría eliminada')),

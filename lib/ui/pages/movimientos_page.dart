@@ -136,6 +136,7 @@ return MainScaffoldTemplate(
 title: 'Movimientos de Stock',
 currentIndex: 2,
 onDestinationSelected: (i) {
+        if (i == 3) { context.go('/perfil'); return; }
 if (i == 0) context.go('/productos');
 if (i == 1) context.go('/categorias');
 },

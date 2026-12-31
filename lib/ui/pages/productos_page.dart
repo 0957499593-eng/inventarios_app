@@ -291,6 +291,7 @@ return MainScaffoldTemplate(
 title: 'Inventario (${auth.usuario?.rol ?? ''})',
 currentIndex: 0,
 onDestinationSelected: (i) {
+        if (i == 3) { context.go('/perfil'); return; }
 if (i == 1) context.go('/categorias');
 if (i == 2) context.go('/movimientos');
         if (i == 3) context.go('/perfil');
@@ -408,7 +409,23 @@ canEdit: auth.isAdmin,
 onTap: () => _mostrarMovimientoRapido(p),
 onEdit: () => _mostrarDialogoProducto(producto: p),
 onDelete: () async {
-final err = await inv.eliminarProducto(p.id);
+final ok = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: const Text('¿Eliminar producto?'),
+                        content: Text('Se eliminará "${p.nombre}". Esta acción no se puede deshacer.'),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancelar')),
+                          FilledButton(
+                            style: FilledButton.styleFrom(backgroundColor: Theme.of(ctx).colorScheme.error, foregroundColor: Theme.of(ctx).colorScheme.onError),
+                            onPressed: () => Navigator.pop(ctx, true),
+                            child: const Text('Eliminar'),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (ok != true) return;
+                    final err = await inv.eliminarProducto(p.id);
 if (context.mounted) {
 ScaffoldMessenger.of(context).showSnackBar(
 SnackBar(content: Text(err ?? 'Producto eliminado')),
