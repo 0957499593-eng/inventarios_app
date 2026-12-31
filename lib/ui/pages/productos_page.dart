@@ -151,6 +151,20 @@ class _ProductosPageState extends State<ProductosPage> {
             FilledButton(
               onPressed: () async {
                 if (!formKey.currentState!.validate()) return;
+                final okSave = await showDialog<bool>(
+                  context: ctx,
+                  builder: (cCtx) => AlertDialog(
+                    title: const Text('¿Guardar producto?'),
+                    content: Text(producto == null
+                        ? 'Se creará "${nombreCtrl.text.trim()}" con el código ${skuCtrl.text.trim()}.'
+                        : 'Se actualizará "${nombreCtrl.text.trim()}".'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(cCtx, false), child: const Text('Cancelar')),
+                      FilledButton(onPressed: () => Navigator.pop(cCtx, true), child: const Text('Guardar')),
+                    ],
+                  ),
+                );
+                if (okSave != true) return;
                 final err = producto == null
                     ? await inv.crearProducto(
                         sku: skuCtrl.text.trim(),
