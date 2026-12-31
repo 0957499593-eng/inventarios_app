@@ -3,8 +3,8 @@ class MainScaffoldTemplate extends StatelessWidget {
 final String title;
 final Widget body;
 final int currentIndex;
-final ValueChanged onDestinationSelected;
-final List? actions;
+final ValueChanged<int> onDestinationSelected;
+final List<Widget>? actions;
 final Widget? floatingActionButton;
 const MainScaffoldTemplate({
 super.key,
