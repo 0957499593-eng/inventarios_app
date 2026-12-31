@@ -94,6 +94,7 @@ currentIndex: 1,
 onDestinationSelected: (i) {
 if (i == 0) context.go('/productos');
 if (i == 2) context.go('/movimientos');
+        if (i == 3) context.go('/perfil');
 },
 floatingActionButton: auth.isAdmin
 ? FloatingActionButton.extended(

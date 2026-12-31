@@ -293,6 +293,7 @@ currentIndex: 0,
 onDestinationSelected: (i) {
 if (i == 1) context.go('/categorias');
 if (i == 2) context.go('/movimientos');
+        if (i == 3) context.go('/perfil');
 },
 actions: [
 IconButton(
