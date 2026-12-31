@@ -27,3 +27,8 @@ Aplicación móvil multiplataforma desarrollada en **Flutter + Material 3** sigu
 2. Ejecutar pruebas unitarias y de widgets: `flutter test`
 3. Ejecutar la aplicación: `flutter run`
 4. Generar APK de lanzamiento: `flutter build apk --release`
+
+## Flujo de Validación y Roles
+
+* **Control de acceso por rol:** El menú de creación, edición y eliminación de productos y categorías se habilita únicamente cuando `usuario.rol == 'ADMIN'`.
+* **Trazabilidad de movimientos:** Todo usuario autenticado (`ADMIN` o `BODEGUERO`) puede registrar entradas y salidas de inventario con actualización inmediata del stock.
